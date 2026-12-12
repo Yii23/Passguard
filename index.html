@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.pwnedpasswords.com">
+<title>PassGuard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>PassGuard</h1>
+  <p>Check passwords, create strong ones and verify downloads. Everything runs in your browser.</p>
+
+  <section>
+    <h2>Password check</h2>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="off" spellcheck="false">
+    <label class="inline"><input id="show" type="checkbox"> Show</label>
+    <meter id="meter" min="0" max="100" low="36" high="60" optimum="100" value="0"></meter>
+    <p id="strength" aria-live="polite"></p>
+    <ul id="tips"></ul>
+    <button id="breach">Check known breaches</button>
+    <p id="breach-result" aria-live="polite"></p>
+    <small>Only 5 characters of a scrambled fingerprint (SHA-1 hash) are sent to Have I Been Pwned. Your password is never sent. The strength score is an estimate.</small>
+  </section>
+
+  <section>
+    <h2>Passphrase generator</h2>
+    <output id="phrase"></output>
+    <div class="row"><button id="generate">Generate</button><button id="copy" class="alt">Copy</button></div>
+    <small>Six random words from the EFF list, about 77 bits of randomness. Use a different one for each account and save it in a password manager.</small>
+  </section>
+
+  <section>
+    <h2>File integrity check</h2>
+    <label for="file">File (up to 500 MB)</label><input id="file" type="file">
+    <label for="expected">SHA-256 published by the source (optional)</label><input id="expected" spellcheck="false">
+    <p id="hash" aria-live="polite"></p>
+    <small>A match shows the file is the one the publisher hashed. It does not prove the file is safe.</small>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
